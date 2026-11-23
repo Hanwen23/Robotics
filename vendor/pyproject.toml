@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tacto"
+version = "0.0.3+lab1"
+description = "TACTO DIGIT sensor with Python 3.12 compatibility edits"
+license = "MIT"
+license-files = ["tacto/LICENSE"]
+dependencies = ["numpy", "omegaconf", "opencv-python-headless", "pybullet", "pyrender", "scipy", "trimesh", "urchin"]
+
+[tool.setuptools]
+packages = ["tacto"]
+
+[tool.setuptools.package-data]
+tacto = ["config_digit.yml", "LICENSE"]
