@@ -1,0 +1,118 @@
+{
+  "task": "texture recognition from partially occluded vision and actively selected tactile contacts",
+  "dataset": "procedural height-field dataset rendered by TACTO DIGIT",
+  "seed": 20261220,
+  "classes": [
+    "smooth",
+    "stripes",
+    "grid",
+    "dots",
+    "rough"
+  ],
+  "train_per_class": 32,
+  "test_per_class": 32,
+  "test_episodes": 160,
+  "candidate_contacts": 9,
+  "max_contacts": 5,
+  "stop_confidence": 0.88,
+  "policies": {
+    "vision": {
+      "accuracy": 0.6,
+      "mean_contacts": 0.0,
+      "accuracy_by_contacts": [
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "random": {
+      "accuracy": 0.90625,
+      "mean_contacts": 3.33125,
+      "accuracy_by_contacts": [
+        0.6,
+        0.69375,
+        0.74375,
+        0.81875,
+        0.875,
+        0.90625
+      ]
+    },
+    "active": {
+      "accuracy": 1.0,
+      "mean_contacts": 1.625,
+      "accuracy_by_contacts": [
+        0.6,
+        0.91875,
+        0.9625,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "demo": {
+    "episode": "stripes-01",
+    "action_index_base": 0,
+    "true_class": "stripes",
+    "initial_prediction": "smooth",
+    "final_prediction": "stripes",
+    "trace": [
+      {
+        "step": 0,
+        "action": null,
+        "posterior": [
+          0.2744168842851742,
+          0.2744168842851742,
+          0.22557767105185467,
+          0.22557767105185467,
+          1.0889325942315486e-05
+        ],
+        "prediction": 0,
+        "confidence": 0.2744168842851742
+      },
+      {
+        "step": 1,
+        "action": 3,
+        "posterior": [
+          0.4576002908765407,
+          0.2893103484432088,
+          7.15964405638137e-11,
+          0.2530890585969504,
+          3.0201170379920854e-07
+        ],
+        "prediction": 0,
+        "confidence": 0.4576002908765407
+      },
+      {
+        "step": 2,
+        "action": 4,
+        "posterior": [
+          0.8432043289530031,
+          0.1566234385117362,
+          1.339404915070717e-10,
+          0.0001722316414097289,
+          7.599103109606122e-10
+        ],
+        "prediction": 0,
+        "confidence": 0.8432043289530031
+      },
+      {
+        "step": 3,
+        "action": 2,
+        "posterior": [
+          1.7590590183734507e-53,
+          1.0,
+          7.299933307503627e-64,
+          5.527203980247185e-57,
+          2.1927865841508882e-54
+        ],
+        "prediction": 1,
+        "confidence": 1.0
+      }
+    ]
+  },
+  "limitations": "TACTO provides simulated tactile RGB from synthetic height fields. The external camera scene is procedurally rendered as an occluded image. This is a sensor-image simulation benchmark, not a real Touch-and-Go or ObjectFolder evaluation."
+}

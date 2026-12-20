@@ -2,6 +2,34 @@
 
 本项目用 Touch and Go 的外部相机视频和 GelSight 触觉视频识别混凝土、木材、金属、合成织物和岩石五种材质。仅视觉、仅触觉和视触融合三个模型分别从头训练，并在同一批留出录像上评测。
 
+## 挑战选项 · 遮挡场景下的主动视触识别
+
+[实验报告 PDF](reports/active_challenge.pdf) · [可编辑报告](reports/active_challenge.md) · [选点演示 GIF](reports/assets/active_tacto_challenge/active_tacto_demo.gif) · [逐步测试记录](reports/assets/active_tacto_challenge/observations.csv) · [结果汇总](reports/assets/active_tacto_challenge/results.csv) · [数据集与仿真方案比较](reports/assets/active_tacto_challenge/dataset_review.md)
+
+手掌遮住样板中央时，相机还能看到轮廓和底色。光滑与条纹共用蓝灰色，网格与点阵共用浅棕色，粗糙样板单独使用灰绿色。模型先看相机图，再从九个位置中选择预计最能减少类别不确定性的触点，根据触觉图更新判断。
+
+| 方法 | 最多触摸一次时答对 | 最终答对 | 准确率 | 平均触摸次数 |
+| --- | ---: | ---: | ---: | ---: |
+| 仅视觉 | 96 / 160 | 96 / 160 | 60.00% | 0.00 |
+| 视觉 + 随机触摸 | 111 / 160 | 145 / 160 | 90.63% | 3.33 |
+| 视觉 + 主动选点 | 147 / 160 | 160 / 160 | 100.00% | 1.63 |
+
+三种方法使用同一批测试样板。两种视触方法至少触摸一次，最高类别概率达到 0.88 或触摸满五次时停止。触点的起伏强度按类别预设，训练与测试共用该规律。结果仅适用于这组仿真纹理，不能直接与中期报告的真实材质识别准确率比较。
+
+### 复现挑战实验
+
+按下节说明创建并激活 Python 3.12 环境后，在项目根目录运行以下命令。挑战脚本自行生成数据，无需下载 Touch and Go。
+
+```bash
+python scripts/active_tacto_challenge.py
+```
+
+脚本使用固定种子 20261220，每类生成 32 个训练变体和 32 个测试变体。PyBullet 渲染相机画面，TACTO DIGIT 从局部高度图预先渲染触觉图，策略每次只读取所选触点的图像。此过程没有模拟探头逐点接触的物理运动。
+
+新结果写入 `outputs/tacto_active_challenge/`。可将其中的 `results.csv` 与上方结果汇总对照。`observations.csv` 中第 0 步为相机观察，触点按 1 至 9 编号。[运行摘要](reports/assets/active_tacto_challenge/summary.json) 中演示轨迹的 `action` 从 0 开始编号。
+
+另保留早期的概率模型基准 `python scripts/active_visuotactile.py`，用于独立验证选点与停止流程。其输出位于 `outputs/active_visuotactile/`，与上表的图像实验分开记录。
+
 ## 创建 Python 环境
 
 准备好 Python 3.12 后，在项目根目录创建并激活虚拟环境。
