@@ -1,0 +1,48 @@
+{
+  "status": "passed",
+  "physics": "PyBullet 3.2.7",
+  "tactile_renderer": "TACTO 0.0.3+lab1 DIGIT Sensor",
+  "physics_steps": 540,
+  "simulation_time_seconds": 2.25,
+  "phases": {
+    "approach": {
+      "probe_travel_m": 0.009999999337485934,
+      "contacts": 0,
+      "normal_force_n": 0,
+      "max_tactile_depth_m": 0.0,
+      "rgb": "tacto_no_contact.png",
+      "depth": "tacto_no_contact_depth.npy"
+    },
+    "contact": {
+      "probe_travel_m": 0.020010003577664755,
+      "contacts": 1,
+      "normal_force_n": 29.999999844503463,
+      "max_tactile_depth_m": 0.0015053898096084595,
+      "rgb": "tacto_contact.png",
+      "depth": "tacto_contact_depth.npy"
+    },
+    "release": {
+      "probe_travel_m": 1.0468044415693022e-07,
+      "contacts": 0,
+      "normal_force_n": 0,
+      "max_tactile_depth_m": 0.0,
+      "rgb": "tacto_release.png",
+      "depth": "tacto_release_depth.npy"
+    }
+  },
+  "rgb_shape": [
+    160,
+    120,
+    3
+  ],
+  "contact_vs_no_contact_rgb_mean_absolute_difference": 3.5433680555555553,
+  "checks": [
+    "approach_without_contact",
+    "positive_normal_force",
+    "positive_tactile_depth",
+    "contact_changes_rgb",
+    "release_restores_baseline",
+    "rgb_and_depth_readback",
+    "pybullet_scene_render"
+  ]
+}
